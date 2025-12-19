@@ -1,6 +1,6 @@
 "use client";
 
-import { RegisterFormData } from "@/types/auth";
+import { RegisterFormData, ValidationResults } from "@/types/auth";
 import { FormEvent, useState } from "react";
 import { Input } from "@heroui/input";
 import { Button } from "@heroui/button";
@@ -16,10 +16,7 @@ const RegisterForm = () => {
     password: "",
     confirmPassword: "",
   });
-  const [fieldsErrors, setFieldsErrors] = useState<Record<
-    string,
-    string[] | undefined
-  > | null>(null);
+  const [fieldsErrors, setFieldsErrors] = useState<ValidationResults<RegisterFormData>["errors"]>(null);
   const [isPending, setIsPending] = useState(false);
   const handleChange = (field: keyof RegisterFormData, value: string) => {
     const updatedFormData = { ...formData, [field]: value };

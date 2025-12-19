@@ -9,3 +9,8 @@ export type ValidationResults<T> = {
   data: T | null;
   errors: Record<string, string[] | undefined> | null;
 };
+
+export type LoginFormData = {
+  email: string;
+  password: string;
+};

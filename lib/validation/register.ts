@@ -12,6 +12,7 @@ export const registerSchemaValidation = z
       .string("email must be string")
       .trim()
       .min(1, "Email is required")
+      .max(50)
       .email("email must be a valid email adress xxx@xxx.xx"),
     password: z
       .string("password must be string")

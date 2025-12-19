@@ -19,6 +19,7 @@ export const authOptions: AuthOptions = {
             email: credentials.email,
           },
         });
+        console.log({user})
         if (!user || user?.deletedAt !== null) {
           return null;
         }
